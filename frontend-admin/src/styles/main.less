@@ -1,0 +1,339 @@
+// ==================== 主题变量 ====================
+@primary-color: #0066CC;
+@primary-dark: #0052A3;
+@primary-light: #E6F0FF;
+@accent-color: #00A8E8;
+@text-dark: #1A1A1A;
+@text-light: #666666;
+@border-color: #E8E8E8;
+@bg-light: #F5F7FA;
+@bg-white: #FFFFFF;
+@shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+@shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+@shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+// ==================== 全局样式 ====================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: @text-dark;
+  background: @bg-light;
+  line-height: 1.6;
+}
+
+// ==================== Element Plus 主题定制 ====================
+:root {
+  --el-color-primary: @primary-color;
+  --el-color-primary-light-3: @primary-light;
+  --el-color-primary-light-5: #F2F9FF;
+  --el-color-primary-light-7: #F5FAFF;
+  --el-color-primary-light-8: #F9FCFF;
+  --el-color-primary-light-9: #FAFCFF;
+  --el-color-success: #67C23A;
+  --el-color-warning: #E6A23C;
+  --el-color-danger: #F56C6C;
+  --el-color-info: #909399;
+  --el-border-color: @border-color;
+  --el-fill-color-light: @bg-light;
+  --el-bg-color: @bg-white;
+  --el-text-color-primary: @text-dark;
+  --el-text-color-regular: @text-light;
+}
+
+// ==================== 通用样式 ====================
+.page-container {
+  background: @bg-white;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: @shadow-sm;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid @border-color;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: @text-dark;
+    margin: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: @text-dark;
+    font-size: 14px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid @border-color;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s;
+
+    &:focus {
+      outline: none;
+      border-color: @primary-color;
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+  }
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+
+  button {
+    padding: 6px 12px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &.edit {
+      background: @primary-light;
+      color: @primary-color;
+
+      &:hover {
+        background: @primary-color;
+        color: white;
+      }
+    }
+
+    &.delete {
+      background: #FEE;
+      color: #F56C6C;
+
+      &:hover {
+        background: #F56C6C;
+        color: white;
+      }
+    }
+  }
+}
+
+.stat-card {
+  background: @bg-white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: @shadow-sm;
+  border-left: 4px solid @primary-color;
+
+  .stat-label {
+    font-size: 12px;
+    color: @text-light;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: @primary-color;
+  }
+
+  .stat-change {
+    font-size: 12px;
+    color: #67C23A;
+    margin-top: 8px;
+  }
+}
+
+// ==================== Element Plus 组件样式覆盖 ====================
+:deep(.el-container) {
+  height: 100%;
+}
+
+:deep(.el-aside) {
+  background: @bg-white;
+  border-right: 1px solid @border-color;
+  overflow-y: auto;
+}
+
+:deep(.el-header) {
+  background: @bg-white;
+  border-bottom: 1px solid @border-color;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 30px;
+}
+
+:deep(.el-main) {
+  padding: 30px;
+  background: @bg-light;
+  overflow-y: auto;
+}
+
+:deep(.el-menu) {
+  border: none;
+  background: @bg-white;
+}
+
+:deep(.el-menu-item) {
+  height: 50px;
+  line-height: 50px;
+  color: @text-light;
+  font-size: 14px;
+
+  &:hover {
+    background: @bg-light !important;
+    color: @primary-color;
+  }
+
+  &.is-active {
+    background: @primary-light !important;
+    color: @primary-color;
+    border-right: 3px solid @primary-color;
+  }
+}
+
+:deep(.el-button) {
+  font-family: 'Poppins', sans-serif;
+  border-radius: 6px;
+  font-weight: 600;
+
+  &.is-plain {
+    border-color: @border-color;
+    color: @text-light;
+
+    &:hover {
+      border-color: @primary-color;
+      color: @primary-color;
+      background: @primary-light;
+    }
+  }
+}
+
+:deep(.el-button--primary) {
+  background: @primary-color;
+  border-color: @primary-color;
+
+  &:hover {
+    background: @primary-dark;
+    border-color: @primary-dark;
+  }
+}
+
+:deep(.el-input__wrapper) {
+  background: @bg-white;
+  border: 1px solid @border-color;
+  border-radius: 6px;
+
+  &:hover {
+    border-color: @primary-color;
+  }
+}
+
+:deep(.el-input.is-focus .el-input__wrapper) {
+  border-color: @primary-color;
+  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+}
+
+:deep(.el-table) {
+  background: @bg-white;
+  border-radius: 6px;
+  overflow: hidden;
+
+  th {
+    background: @bg-light;
+    color: @text-dark;
+    font-weight: 600;
+  }
+
+  td {
+    border-color: @border-color;
+  }
+
+  tr:hover > td {
+    background: @primary-light !important;
+  }
+}
+
+:deep(.el-dialog__header) {
+  border-bottom: 1px solid @border-color;
+}
+
+:deep(.el-form-item__label) {
+  color: @text-dark;
+  font-weight: 600;
+}
+
+:deep(.el-select-dropdown__item) {
+  &:hover {
+    background: @primary-light;
+    color: @primary-color;
+  }
+
+  &.selected {
+    background: @primary-light;
+    color: @primary-color;
+  }
+}
+
+// ==================== 响应式 ====================
+@media (max-width: 768px) {
+  .page-container {
+    padding: 20px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    .header-actions {
+      width: 100%;
+
+      button {
+        flex: 1;
+      }
+    }
+  }
+
+  :deep(.el-aside) {
+    width: 200px !important;
+  }
+
+  :deep(.el-header) {
+    padding: 0 20px;
+  }
+
+  :deep(.el-main) {
+    padding: 20px;
+  }
+}

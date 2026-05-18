@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # 后端服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+        - linux/arm64
+    container_name: fulkang-backend
+    ports:
+      - "5001:5001"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=app.py
+    volumes:
+      - ./backend/instance:/app/instance
+      - ./backend/uploads:/app/uploads
+    networks:
+      - fulkang-network
+    restart: unless-stopped
+
+  # 前端网站
+  frontend-web:
+    build:
+      context: ./frontend-web
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+        - linux/arm64
+    container_name: fulkang-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - fulkang-network
+    restart: unless-stopped
+
+  # 后台管理系统
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+        - linux/arm64
+    container_name: fulkang-admin
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+    networks:
+      - fulkang-network
+    restart: unless-stopped
+
+  # Nginx 反向代理（主入口，端口 8080）
+  nginx:
+    image: nginx:alpine
+    container_name: fulkang-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend-web
+      - frontend-admin
+    networks:
+      - fulkang-network
+    restart: unless-stopped
+
+networks:
+  fulkang-network:
+    driver: bridge

@@ -1,0 +1,23 @@
+{
+  "name": "fulkang-admin",
+  "version": "1.0.0",
+  "description": "四川富尔康电子科技有限公司 - 后台管理系统",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.5",
+    "element-plus": "^2.4.2",
+    "axios": "^1.5.0",
+    "pinia": "^2.1.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.3.4",
+    "vite": "^4.4.9",
+    "less": "^4.2.0"
+  }
+}
