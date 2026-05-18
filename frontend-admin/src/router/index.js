@@ -6,6 +6,8 @@ import Services from '../views/Services.vue'
 import Products from '../views/Products.vue'
 import Contact from '../views/Contact.vue'
 import Messages from '../views/Messages.vue'
+import axios from 'axios'
+import { API_BASE_URL } from '../config'
 
 const routes = [
   {
@@ -54,17 +56,44 @@ const router = createRouter({
   routes
 })
 
+const verifyToken = async (token) => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/verify`, {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+    return response.data.valid === true
+  } catch (error) {
+    return false
+  }
+}
+
 // 路由守卫
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   const token = localStorage.getItem('token')
   const requiresAuth = to.meta.requiresAuth !== false
 
-  if (requiresAuth && !token) {
-    // 需要认证但没有token，跳转到登录页
-    next('/login')
+  if (requiresAuth) {
+    if (!token) {
+      next('/login')
+      return
+    }
+    const isValid = await verifyToken(token)
+    if (!isValid) {
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+      next('/login')
+      return
+    }
+    next()
   } else if (to.path === '/login' && token) {
-    // 已登录但访问登录页，跳转到首页
-    next('/hero')
+    const isValid = await verifyToken(token)
+    if (isValid) {
+      next('/hero')
+    } else {
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+      next()
+    }
   } else {
     next()
   }

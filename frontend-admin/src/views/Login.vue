@@ -80,8 +80,8 @@ const formRef = ref()
 const loading = ref(false)
 
 const loginForm = reactive({
-  username: 'admin',
-  password: 'admin123',
+  username: '',
+  password: '',
   remember: false
 })
 
@@ -148,6 +148,7 @@ if (localStorage.getItem('rememberUsername')) {
 
 <style lang="less" scoped>
 .login-container {
+  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -158,6 +159,7 @@ if (localStorage.getItem('rememberUsername')) {
   overflow: hidden;
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .login-background {
