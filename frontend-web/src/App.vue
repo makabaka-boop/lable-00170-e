@@ -56,7 +56,9 @@ const showNotification = (message, type = 'info') => {
 const scrollToSection = (sectionId) => {
   const element = document.getElementById(sectionId);
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
+    const navHeight = document.querySelector('.navbar')?.offsetHeight || 70;
+    const elementTop = element.getBoundingClientRect().top + window.scrollY - navHeight;
+    window.scrollTo({ top: elementTop, behavior: 'smooth' });
   }
 };
 

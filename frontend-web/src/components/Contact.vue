@@ -106,30 +106,31 @@ const errors = ref({});
 
 const validateForm = () => {
   errors.value = {};
+  let valid = true;
   
   if (!form.name.trim()) {
     errors.value.name = '请输入您的姓名';
-    return false;
+    valid = false;
   }
   
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(form.email)) {
+  if (!emailRegex.test(form.email.trim())) {
     errors.value.email = '请输入正确的邮箱地址';
-    return false;
+    valid = false;
   }
   
   const phoneRegex = /^1[3-9]\d{9}$/;
-  if (!phoneRegex.test(form.phone)) {
+  if (!phoneRegex.test(form.phone.trim())) {
     errors.value.phone = '请输入正确的手机号码';
-    return false;
+    valid = false;
   }
   
   if (!form.message.trim()) {
     errors.value.message = '请输入咨询内容';
-    return false;
+    valid = false;
   }
   
-  return true;
+  return valid;
 };
 
 const handleSubmit = async () => {
@@ -141,10 +142,10 @@ const handleSubmit = async () => {
   
   // 发送事件给父组件处理
   emit('submit', {
-    name: form.name,
-    email: form.email,
-    phone: form.phone,
-    message: form.message
+    name: form.name.trim(),
+    email: form.email.trim(),
+    phone: form.phone.trim(),
+    message: form.message.trim()
   });
 };
 

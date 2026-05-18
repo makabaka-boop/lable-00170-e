@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from models.service import Service
 from models.db import db
 from utils.logger import app_logger, operation_logger
+from utils.security import require_auth
 
 services_bp = Blueprint('services', __name__)
 
@@ -17,6 +18,7 @@ def get_services():
         return jsonify({'error': '获取数据失败'}), 500
 
 @services_bp.route('', methods=['POST'])
+@require_auth
 def create_service():
     """创建新服务"""
     try:
@@ -38,6 +40,7 @@ def create_service():
         return jsonify({'error': '创建失败'}), 500
 
 @services_bp.route('/<int:service_id>', methods=['PUT'])
+@require_auth
 def update_service(service_id):
     """更新服务"""
     try:
@@ -57,6 +60,7 @@ def update_service(service_id):
         return jsonify({'error': '更新失败'}), 500
 
 @services_bp.route('/<int:service_id>', methods=['DELETE'])
+@require_auth
 def delete_service(service_id):
     """删除服务"""
     try:
