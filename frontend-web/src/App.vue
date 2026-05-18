@@ -55,8 +55,13 @@ const showNotification = (message, type = 'info') => {
 // 滚动到指定区域
 const scrollToSection = (sectionId) => {
   const element = document.getElementById(sectionId);
+  const navbarHeight = 70;
+  const isMobile = window.innerWidth <= 480;
+  const offset = isMobile ? 60 : navbarHeight;
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
+    const rect = element.getBoundingClientRect();
+    const targetY = rect.top + window.pageYOffset - offset;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
   }
 };
 
