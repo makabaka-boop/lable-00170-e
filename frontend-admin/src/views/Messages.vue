@@ -43,11 +43,11 @@
         <el-table-column prop="message" label="咨询内容" min-width="300">
           <template #default="{ row }">
             <el-tooltip 
-              :content="row.message" 
+              :content="row.message || ''" 
               placement="top"
-              :disabled="row.message.length < 50"
+              :disabled="!row.message || row.message.length < 50"
             >
-              <span class="message-content">{{ row.message }}</span>
+              <span class="message-content">{{ row.message || '-' }}</span>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -100,7 +100,7 @@
         </div>
         <div class="detail-row message-row">
           <label>咨询内容：</label>
-          <div class="message-text">{{ currentMessage.message }}</div>
+          <div class="message-text">{{ currentMessage.message || '-' }}</div>
         </div>
       </div>
       <template #footer>

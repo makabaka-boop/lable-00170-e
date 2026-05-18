@@ -106,45 +106,55 @@ const errors = ref({});
 
 const validateForm = () => {
   errors.value = {};
-  
-  if (!form.name.trim()) {
+  let valid = true;
+
+  const name = form.name.trim();
+  if (!name) {
     errors.value.name = '请输入您的姓名';
-    return false;
+    valid = false;
   }
-  
+
+  const email = form.email.trim();
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(form.email)) {
+  if (!email) {
+    errors.value.email = '请输入您的邮箱';
+    valid = false;
+  } else if (!emailRegex.test(email)) {
     errors.value.email = '请输入正确的邮箱地址';
-    return false;
+    valid = false;
   }
-  
+
+  const phone = form.phone.trim();
   const phoneRegex = /^1[3-9]\d{9}$/;
-  if (!phoneRegex.test(form.phone)) {
+  if (!phone) {
+    errors.value.phone = '请输入您的手机号码';
+    valid = false;
+  } else if (!phoneRegex.test(phone)) {
     errors.value.phone = '请输入正确的手机号码';
-    return false;
+    valid = false;
   }
-  
-  if (!form.message.trim()) {
+
+  const message = form.message.trim();
+  if (!message) {
     errors.value.message = '请输入咨询内容';
-    return false;
+    valid = false;
   }
-  
-  return true;
+
+  return valid;
 };
 
 const handleSubmit = async () => {
   if (!validateForm()) {
     return;
   }
-  
+
   submitting.value = true;
-  
-  // 发送事件给父组件处理
+
   emit('submit', {
-    name: form.name,
-    email: form.email,
-    phone: form.phone,
-    message: form.message
+    name: form.name.trim(),
+    email: form.email.trim(),
+    phone: form.phone.trim(),
+    message: form.message.trim()
   });
 };
 

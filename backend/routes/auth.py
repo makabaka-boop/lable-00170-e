@@ -37,6 +37,26 @@ def logout():
     operation_logger.info('用户登出')
     return jsonify({'message': '已退出登录'}), 200
 
+
+@auth_bp.route('/auth/me', methods=['GET'])
+@require_auth
+def get_current_user():
+    """获取当前登录用户信息"""
+    try:
+        from flask import g
+        user_id = g.current_user.get('user_id')
+        user = User.query.get(user_id)
+        if not user:
+            return jsonify({'error': '用户不存在'}), 401
+        return jsonify({
+            'id': user.id,
+            'username': user.username,
+            'role': user.role
+        })
+    except Exception as e:
+        app_logger.error(f'获取当前用户错误: {str(e)}')
+        return jsonify({'error': '获取用户信息失败'}), 500
+
 @auth_bp.route('/users', methods=['GET'])
 @rate_limit()
 @require_role('admin')
