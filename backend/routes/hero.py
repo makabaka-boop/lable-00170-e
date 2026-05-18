@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from models.hero import Hero
 from models.db import db
 from utils.logger import app_logger, operation_logger
+from utils.security import require_auth
 
 hero_bp = Blueprint('hero', __name__)
 
@@ -21,6 +22,7 @@ def get_hero():
         return jsonify({'error': '获取数据失败'}), 500
 
 @hero_bp.route('', methods=['PUT'])
+@require_auth
 def update_hero():
     """更新首页Banner数据"""
     try:

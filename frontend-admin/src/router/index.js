@@ -54,16 +54,36 @@ const router = createRouter({
   routes
 })
 
-// 路由守卫
+const isTokenValid = (token) => {
+  if (!token) return false
+  try {
+    const parts = token.split('.')
+    if (parts.length !== 3) return false
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')))
+    if (payload.exp && payload.exp < Date.now() / 1000) return false
+    return true
+  } catch {
+    return false
+  }
+}
+
+const clearAuthData = () => {
+  localStorage.removeItem('token')
+  localStorage.removeItem('user')
+}
+
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
   const requiresAuth = to.meta.requiresAuth !== false
 
-  if (requiresAuth && !token) {
-    // 需要认证但没有token，跳转到登录页
-    next('/login')
-  } else if (to.path === '/login' && token) {
-    // 已登录但访问登录页，跳转到首页
+  if (requiresAuth) {
+    if (!isTokenValid(token)) {
+      clearAuthData()
+      next({ path: '/login', query: { redirect: to.fullPath } })
+    } else {
+      next()
+    }
+  } else if (to.path === '/login' && isTokenValid(token)) {
     next('/hero')
   } else {
     next()

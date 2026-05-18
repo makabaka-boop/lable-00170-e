@@ -111,7 +111,7 @@ const editProduct = (row) => {
 // 处理上传成功
 const handleUploadSuccess = (response) => {
   if (response.url) {
-    currentProduct.imageUrl = `http://localhost:5001${response.url}`
+    currentProduct.imageUrl = `${window.location.origin}${response.url}`
     ElMessage.success('图片上传成功')
   } else {
     ElMessage.error('上传失败: ' + (response.error || '未知错误'))

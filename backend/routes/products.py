@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from models.product import Product
 from models.db import db
 from utils.logger import app_logger, operation_logger
+from utils.security import require_auth
 
 products_bp = Blueprint('products', __name__)
 
@@ -17,6 +18,7 @@ def get_products():
         return jsonify({'error': '获取数据失败'}), 500
 
 @products_bp.route('', methods=['POST'])
+@require_auth
 def create_product():
     """创建新产品"""
     try:
@@ -39,6 +41,7 @@ def create_product():
         return jsonify({'error': '创建失败'}), 500
 
 @products_bp.route('/<int:product_id>', methods=['PUT'])
+@require_auth
 def update_product(product_id):
     """更新产品"""
     try:
@@ -59,6 +62,7 @@ def update_product(product_id):
         return jsonify({'error': '更新失败'}), 500
 
 @products_bp.route('/<int:product_id>', methods=['DELETE'])
+@require_auth
 def delete_product(product_id):
     """删除产品"""
     try:

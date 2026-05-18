@@ -264,7 +264,6 @@ onMounted(() => {
     overflow-y: auto;
   }
 }
-</style>
 
 .login-page-wrapper {
   width: 100%;
@@ -272,4 +271,6 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+  background: linear-gradient(135deg, #F8F9FA 0%, #E6F0FF 100%);
 }
+</style>

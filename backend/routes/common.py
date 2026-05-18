@@ -7,6 +7,7 @@ from models.contact_message import ContactMessage
 from models.db import db
 from config import Config
 from utils.logger import app_logger, operation_logger
+from utils.security import require_auth
 from utils.file_utils import allowed_file, generate_filename, get_file_type, ALLOWED_IMAGE_EXTENSIONS, ALLOWED_VIDEO_EXTENSIONS
 import os
 
@@ -41,6 +42,7 @@ def get_about():
         return jsonify({'error': '获取数据失败'}), 500
 
 @common_bp.route('/about', methods=['PUT'])
+@require_auth
 def update_about():
     """更新关于我们数据"""
     try:
@@ -91,6 +93,7 @@ def get_contact():
         return jsonify({'error': '获取数据失败'}), 500
 
 @common_bp.route('/contact', methods=['PUT'])
+@require_auth
 def update_contact():
     """更新联系信息"""
     try:
@@ -132,6 +135,7 @@ def get_settings():
         return jsonify({'error': '获取数据失败'}), 500
 
 @common_bp.route('/settings', methods=['PUT'])
+@require_auth
 def update_settings():
     """更新系统设置"""
     try:
@@ -178,6 +182,7 @@ def create_contact_message():
         return jsonify({'error': '提交失败'}), 500
 
 @common_bp.route('/contact-messages', methods=['GET'])
+@require_auth
 def get_contact_messages():
     """获取所有联系表单消息"""
     try:
@@ -188,6 +193,7 @@ def get_contact_messages():
         return jsonify({'error': '获取数据失败'}), 500
 
 @common_bp.route('/contact-messages/<int:message_id>', methods=['GET'])
+@require_auth
 def get_contact_message(message_id):
     """获取单个咨询消息详情"""
     try:
@@ -200,6 +206,7 @@ def get_contact_message(message_id):
         return jsonify({'error': '获取数据失败'}), 500
 
 @common_bp.route('/contact-messages/<int:message_id>', methods=['DELETE'])
+@require_auth
 def delete_contact_message(message_id):
     """删除咨询消息"""
     try:
@@ -218,6 +225,7 @@ def delete_contact_message(message_id):
 
 # Upload路由
 @common_bp.route('/upload', methods=['POST'])
+@require_auth
 def upload_file():
     """上传文件（支持图片和视频）"""
     try:
