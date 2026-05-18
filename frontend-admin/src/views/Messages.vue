@@ -43,11 +43,11 @@
         <el-table-column prop="message" label="咨询内容" min-width="300">
           <template #default="{ row }">
             <el-tooltip 
-              :content="row.message" 
+              :content="row.message || ''" 
               placement="top"
-              :disabled="row.message.length < 50"
+              :disabled="!row.message || row.message.length < 50"
             >
-              <span class="message-content">{{ row.message }}</span>
+              <span class="message-content">{{ row.message || '-' }}</span>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -80,19 +80,21 @@
       <div class="message-detail" v-if="currentMessage">
         <div class="detail-row">
           <label>姓名：</label>
-          <span>{{ currentMessage.name }}</span>
+          <span>{{ currentMessage.name || '-' }}</span>
         </div>
         <div class="detail-row">
           <label>联系电话：</label>
-          <el-link type="primary" :href="`tel:${currentMessage.phone}`">
+          <el-link v-if="currentMessage.phone" type="primary" :href="`tel:${currentMessage.phone}`">
             {{ currentMessage.phone }}
           </el-link>
+          <span v-else>-</span>
         </div>
         <div class="detail-row">
           <label>邮箱：</label>
-          <el-link type="primary" :href="`mailto:${currentMessage.email}`">
+          <el-link v-if="currentMessage.email" type="primary" :href="`mailto:${currentMessage.email}`">
             {{ currentMessage.email }}
           </el-link>
+          <span v-else>-</span>
         </div>
         <div class="detail-row">
           <label>提交时间：</label>
@@ -100,7 +102,7 @@
         </div>
         <div class="detail-row message-row">
           <label>咨询内容：</label>
-          <div class="message-text">{{ currentMessage.message }}</div>
+          <div class="message-text">{{ currentMessage.message || '-' }}</div>
         </div>
       </div>
       <template #footer>

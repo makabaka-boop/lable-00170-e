@@ -37,6 +37,24 @@ def logout():
     operation_logger.info('用户登出')
     return jsonify({'message': '已退出登录'}), 200
 
+
+@auth_bp.route('/verify', methods=['GET'])
+@require_auth
+def verify_token():
+    """验证token有效性"""
+    try:
+        from flask import g
+        return jsonify({
+            'valid': True,
+            'user': {
+                'user_id': g.current_user.get('user_id'),
+                'username': g.current_user.get('username'),
+                'role': g.current_user.get('role')
+            }
+        }), 200
+    except Exception as e:
+        return jsonify({'valid': False, 'error': str(e)}), 401
+
 @auth_bp.route('/users', methods=['GET'])
 @rate_limit()
 @require_role('admin')
